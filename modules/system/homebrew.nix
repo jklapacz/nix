@@ -20,12 +20,10 @@
     brews = [
       "helix"
       "ipatool"
-      "beads"
     ];
     casks = [
       "anthropics/tap/ant"
       "android-studio"
-      "arc"
       "caffeine"
       "shayanabbas1/dbdelve/dbdelve"
       "claude"
