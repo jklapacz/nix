@@ -227,5 +227,41 @@
           ./hosts/darwin
         ];
       };
+
+      darwinConfigurations."Gimli" = darwin.lib.darwinSystem {
+        modules = [
+          configuration
+          mac-app-util.darwinModules.default
+          home-manager.darwinModules.home-manager
+          nix-homebrew.darwinModules.nix-homebrew
+          {
+            networking.hostName = "Gimli";
+            nix = {
+              enable = false;
+            };
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.verbose = true;
+            home-manager.users.${user} = mkHomeConfig "Gimli";
+            home-manager.sharedModules = [
+              mac-app-util.homeManagerModules.default
+            ];
+            nix-homebrew = {
+              inherit user;
+              enable = true;
+              taps = {
+                "homebrew/homebrew-core" = homebrew-core;
+                "homebrew/homebrew-cask" = homebrew-cask;
+                "homebrew/homebrew-bundle" = homebrew-bundle;
+                "shayanabbas1/homebrew-dbdelve" = homebrew-dbdelve;
+                "anthropics/homebrew-tap" = homebrew-anthropics;
+              };
+              mutableTaps = true;
+              autoMigrate = false;
+            };
+          }
+          ./hosts/darwin
+        ];
+      };
     };
 }

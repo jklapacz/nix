@@ -9,7 +9,10 @@
 let
   hostname = osConfig.networking.hostName or "";
   isWork = hostname == "Shadowfax";
-  isAnduril = hostname == "Anduril";
+  isPersonal = builtins.elem hostname [
+    "Anduril"
+    "Gimli"
+  ];
   personalEmail = "kubaklapacz@gmail.com";
   workEmail = "jakub@gordiansoftware.com";
 in
@@ -85,7 +88,7 @@ in
             name = Jakub Klapacz
             email = ${personalEmail}
         ''
-        + lib.optionalString isAnduril ''
+        + lib.optionalString isPersonal ''
 
           [includeIf "hasconfig:remote.*.url:git@github.com:Streamline-Corp/SpecReview*"]
             path = ~/.gitconfig-streamlineco
@@ -101,7 +104,7 @@ in
         email = ${personalEmail}
     '';
   }
-  // lib.optionalAttrs isAnduril {
+  // lib.optionalAttrs isPersonal {
     # Streamline-Corp/SpecReview (consulting) uses a dedicated SSH key
     ".gitconfig-streamlineco".text = ''
       [core]
