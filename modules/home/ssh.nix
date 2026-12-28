@@ -9,6 +9,8 @@
 let
   hostname = osConfig.networking.hostName or "";
   isWork = hostname == "Shadowfax";
+  # Key used for GitHub on personal machines
+  personalKey = if hostname == "Gimli" then "id_ed25519" else "id_ed25519_personal";
   personalEmail = "kubaklapacz@gmail.com";
   workEmail = "jakub@gordiansoftware.com";
 in
@@ -26,8 +28,8 @@ in
       ''
     else
       ''
-        if [ ! -f "$HOME/.ssh/id_ed25519_personal" ]; then
-          $DRY_RUN_CMD ${pkgs.openssh}/bin/ssh-keygen -t ed25519 -C "${personalEmail}" -f "$HOME/.ssh/id_ed25519_personal" -N ""
+        if [ ! -f "$HOME/.ssh/${personalKey}" ]; then
+          $DRY_RUN_CMD ${pkgs.openssh}/bin/ssh-keygen -t ed25519 -C "${personalEmail}" -f "$HOME/.ssh/${personalKey}" -N ""
         fi
       ''
   );
@@ -58,7 +60,7 @@ in
         Host github.com
           HostName github.com
           User git
-          IdentityFile ~/.ssh/id_ed25519_personal
+          IdentityFile ~/.ssh/${personalKey}
         Host cortex
           HostName cortex.local
           User root
