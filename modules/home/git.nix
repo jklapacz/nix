@@ -9,6 +9,7 @@
 let
   hostname = osConfig.networking.hostName or "";
   isWork = hostname == "Shadowfax";
+  isAnduril = hostname == "Anduril";
   personalEmail = "kubaklapacz@gmail.com";
   workEmail = "jakub@gordiansoftware.com";
 in
@@ -83,6 +84,14 @@ in
           [user]
             name = Jakub Klapacz
             email = ${personalEmail}
+        ''
+        + lib.optionalString isAnduril ''
+
+          [includeIf "hasconfig:remote.*.url:git@github.com:Streamline-Corp/SpecReview*"]
+            path = ~/.gitconfig-streamlineco
+
+          [includeIf "hasconfig:remote.*.url:ssh://git@github.com/Streamline-Corp/SpecReview*"]
+            path = ~/.gitconfig-streamlineco
         '';
   }
   // lib.optionalAttrs isWork {
@@ -90,6 +99,13 @@ in
       [user]
         name = Jakub Klapacz
         email = ${personalEmail}
+    '';
+  }
+  // lib.optionalAttrs isAnduril {
+    # Streamline-Corp/SpecReview (consulting) uses a dedicated SSH key
+    ".gitconfig-streamlineco".text = ''
+      [core]
+        sshCommand = ssh -i ~/.ssh/id_ed25519_streamlineco -o IdentitiesOnly=yes
     '';
   };
 }

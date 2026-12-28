@@ -33,6 +33,10 @@
       url = "github:ShayanAbbas1/homebrew-dbdelve";
       flake = false;
     };
+    homebrew-anthropics = {
+      url = "github:anthropics/homebrew-tap";
+      flake = false;
+    };
     mac-app-util = {
       url = "github:hraban/mac-app-util";
     };
@@ -51,6 +55,7 @@
       homebrew-core,
       homebrew-cask,
       homebrew-dbdelve,
+      homebrew-anthropics,
       home-manager,
       nixpkgs,
       mac-app-util,
@@ -87,7 +92,13 @@
               devenv = devenv.packages.${final.stdenv.hostPlatform.system}.devenv;
             })
             (final: prev: {
-              opencode = opencode.packages.${final.stdenv.hostPlatform.system}.opencode;
+              # Upstream's darwin node_modules hash is stale (2026-12-02, rev 03d1f51);
+              # override it until they fix nix/hashes.json, then drop this.
+              opencode = opencode.packages.${final.stdenv.hostPlatform.system}.opencode.overrideAttrs (old: {
+                node_modules = old.node_modules.overrideAttrs {
+                  outputHash = "sha256-jde0vumQVxFqXphBxE2mSjC6zfU3ANXqCCkZzOrpMEE=";
+                };
+              });
             })
             (final: prev: {
               bootstrap = bootstrap.packages.${final.stdenv.hostPlatform.system}.bootstrap;
@@ -171,6 +182,7 @@
                 "homebrew/homebrew-cask" = homebrew-cask;
                 "homebrew/homebrew-bundle" = homebrew-bundle;
                 "shayanabbas1/homebrew-dbdelve" = homebrew-dbdelve;
+                "anthropics/homebrew-tap" = homebrew-anthropics;
               };
               mutableTaps = true;
               autoMigrate = false;
@@ -206,6 +218,7 @@
                 "homebrew/homebrew-cask" = homebrew-cask;
                 "homebrew/homebrew-bundle" = homebrew-bundle;
                 "shayanabbas1/homebrew-dbdelve" = homebrew-dbdelve;
+                "anthropics/homebrew-tap" = homebrew-anthropics;
               };
               mutableTaps = true;
               autoMigrate = false;
